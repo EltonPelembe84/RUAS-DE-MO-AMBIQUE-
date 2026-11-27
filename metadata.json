@@ -1,0 +1,6 @@
+{
+  "name": "Ruas de Moçambique",
+  "description": "Jogo de mundo aberto em 3D inspirado em Moçambique com missões, veículos, economia e exploração de províncias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

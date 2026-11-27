@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Nelson's career progress, cash in Meticais (MZN), reputation, vehicles, businesses, and unlocked provinces.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this save profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name."
+        },
+        "moneyMzn": {
+          "type": "integer",
+          "description": "Current cash balance in Mozambican Meticais (MZN)."
+        },
+        "reputation": {
+          "type": "integer",
+          "description": "Street reputation points across Mozambique."
+        },
+        "activeProvinceId": {
+          "type": "string",
+          "enum": ["maputo", "gaza", "inhambane", "sofala", "nampula", "cabo_delgado"],
+          "description": "Currently selected 3D province world."
+        },
+        "activeVehicleId": {
+          "type": "string",
+          "description": "Currently equipped vehicle ID in the 3D world."
+        },
+        "ownedVehicles": {
+          "type": "array",
+          "description": "List of owned vehicle IDs."
+        },
+        "ownedBusinesses": {
+          "type": "array",
+          "description": "List of owned business IDs."
+        },
+        "completedMissionIds": {
+          "type": "array",
+          "description": "List of completed story mission IDs."
+        },
+        "unlockedProvinces": {
+          "type": "array",
+          "description": "List of unlocked Mozambican province IDs."
+        },
+        "missionsCompletedCount": {
+          "type": "integer",
+          "description": "Total number of missions completed."
+        },
+        "totalEarningsMzn": {
+          "type": "integer",
+          "description": "Cumulative MZN earned across career."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "moneyMzn",
+        "reputation",
+        "activeProvinceId",
+        "activeVehicleId",
+        "ownedVehicles",
+        "ownedBusinesses",
+        "completedMissionIds",
+        "unlockedProvinces",
+        "missionsCompletedCount",
+        "totalEarningsMzn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MissionLog": {
+      "title": "MissionLog",
+      "description": "Immutable record of a completed mission or milestone in Ruas de Moçambique.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "missionId": {
+          "type": "string",
+          "description": "Mission identifier."
+        },
+        "missionTitle": {
+          "type": "string",
+          "description": "Mission title."
+        },
+        "provinceId": {
+          "type": "string",
+          "enum": ["maputo", "gaza", "inhambane", "sofala", "nampula", "cabo_delgado"],
+          "description": "Province where mission took place."
+        },
+        "rewardMzn": {
+          "type": "integer",
+          "description": "MZN reward earned."
+        },
+        "reputationGained": {
+          "type": "integer",
+          "description": "Reputation gained."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "missionId",
+        "missionTitle",
+        "provinceId",
+        "rewardMzn",
+        "reputationGained",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Player career save state scoped to authenticated user."
+    },
+    "/users/{userId}/missionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MissionLog" },
+      "description": "History of completed missions per user."
+    }
+  }
+}

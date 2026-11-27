@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Ruas de Moçambique</string>
+    <string name="tagline_subtitle">Mundo Aberto 3D • Maputo &amp; Províncias</string>
+    <string name="sign_in_google">Entrar com Google</string>
+    <string name="sign_out">Terminar Sessão</string>
+    <string name="story_intro">Nelson regressa a Maputo com poucos meticais no bolso e grandes sonhos. Explora as ruas, conduz chapas, cumpre missões e constrói o teu império em Moçambique.</string>
+    <string name="tab_missions">Missões</string>
+    <string name="tab_garage">Garagem</string>
+    <string name="tab_businesses">Negócios</string>
+    <string name="tab_provinces">Províncias</string>
+</resources>
